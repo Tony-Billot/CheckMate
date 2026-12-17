@@ -10,4 +10,12 @@ fn main() {
 
     println!("Side to move: {:?}", board.side_to_move);
     println!("Own pieces: {own_pieces}, opponent: {opponent}");
+
+    use checkmate::types::{Move, MoveFlag, PieceKind};
+
+    let m = Move::new(12, 28, MoveFlag::DoublePush, None);
+    println!("{}", m.to_uci()); // e2e4
+
+    let p = Move::new(52, 60, MoveFlag::Normal, Some(PieceKind::Queen));
+    println!("{}", p.to_uci()); // e7e8q
 }
